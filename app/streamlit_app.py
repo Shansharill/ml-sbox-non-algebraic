@@ -556,9 +556,9 @@ def main() -> None:
 
             v1, v2, v3, v4 = st.columns(4)
             v1.image(img_arr, caption=f"Plainimage ({img_arr.shape})", width="stretch")
-            v2.image(ev_aes["cipher_image"], caption="Cipherimage — AES Standar", width="stretch")
-            v3.image(ev_p2["cipher_image"], caption="Cipherimage — Proposed ML (Non-Aljabar)", width="stretch")
-            v4.image(ev_p2["decrypted_image"], caption=f"Dekripsi Proposed ML (MSE={ev_p2['mse']:.1f})", width="stretch")
+            v2.image(ev_aes["cipher_img"], caption="Cipherimage — AES Standar", width="stretch")
+            v3.image(ev_p2["cipher_img"], caption="Cipherimage — Proposed ML (Non-Aljabar)", width="stretch")
+            v4.image(ev_p2["decrypted_img"], caption=f"Dekripsi Proposed ML (MSE={ev_p2['mse']:.1f})", width="stretch")
 
             def _avg_abs_corr(cd: dict) -> float:
                 return float(np.mean([abs(cd["horizontal"]), abs(cd["vertical"]), abs(cd["diagonal"])]))
@@ -574,14 +574,14 @@ def main() -> None:
                     {
                         "Metrik": "Histogram Chi-Square (Pass < 293.25)",
                         "Plainimage": f"{ev_aes['plain_chi2']['chi2']:.1f}",
-                        "AES Standar (CBC)": f"{ev_aes['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_aes['cipher_chi2']['passed'] else 'FAIL'})",
-                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_p2['cipher_chi2']['passed'] else 'FAIL'})",
+                        "AES Standar (CBC)": f"{ev_aes['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_aes['cipher_chi2']['pass_05'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_p2['cipher_chi2']['pass_05'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Korelasi Piksel Rata-rata |r| (Ideal ≈ 0)",
-                        "Plainimage": f"{_avg_abs_corr(ev_aes['plain_correlation']):.5f}",
-                        "AES Standar (CBC)": f"{_avg_abs_corr(ev_aes['cipher_correlation']):.5f}",
-                        "Proposed ML Non-Aljabar (CBC)": f"{_avg_abs_corr(ev_p2['cipher_correlation']):.5f}",
+                        "Plainimage": f"{_avg_abs_corr(ev_aes['plain_corr']):.5f}",
+                        "AES Standar (CBC)": f"{_avg_abs_corr(ev_aes['cipher_corr']):.5f}",
+                        "Proposed ML Non-Aljabar (CBC)": f"{_avg_abs_corr(ev_p2['cipher_corr']):.5f}",
                     },
                     {
                         "Metrik": "Plaintext Sens. NPCR (Ideal ≈ 99.61%)",
@@ -626,8 +626,8 @@ def main() -> None:
             # Histogram comparison
             bins = np.arange(256)
             h_plain = np.bincount(img_arr.ravel(), minlength=256)
-            h_aes = np.bincount(ev_aes["cipher_image"].ravel(), minlength=256)
-            h_p2 = np.bincount(ev_p2["cipher_image"].ravel(), minlength=256)
+            h_aes = np.bincount(ev_aes["cipher_img"].ravel(), minlength=256)
+            h_p2 = np.bincount(ev_p2["cipher_img"].ravel(), minlength=256)
 
             ch1, ch2 = st.columns(2)
             with ch1:
