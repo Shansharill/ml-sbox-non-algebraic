@@ -451,13 +451,13 @@ def main() -> None:
     v_aes = [abs(am["sac_mean"] - 0.5), am["sac_std"], am["sac_max_dev"], abs(am["bic_sac_mean"] - 0.5), am["loss_score"]]
     x = np.arange(len(cats))
     w = 0.26
-    ax.bar(x - w, v_pure, width=w, label="Proposed ML Murni (Tanpa K)", color="#e76f51")
+    ax.bar(x - w, v_pure, width=w, label="Proposed ML murni (tanpa K)", color="#e76f51")
     ax.bar(x, v_pol, width=w, label="Proposed ML + Post-Affine Polish", color="#2a9d8f")
     ax.bar(x + w, v_aes, width=w, label="AES Standar (FIPS-197)", color="#2b5c8f")
     ax.set_xticks(x)
     ax.set_xticklabels(cats)
-    ax.set_ylabel("Deviasi / Error (↓ lebih baik)")
-    ax.set_title("Dampak Pivot #2 (Post-Affine Polish): SAC & BIC-SAC Membaik Drastis, NL & DU Tetap Utuh!", fontweight="bold")
+    ax.set_ylabel("Deviasi (lebih kecil lebih baik)")
+    ax.set_title("Perbandingan deviasi SAC dan BIC-SAC sebelum dan sesudah Post-Affine Polish", fontweight="bold")
     ax.legend()
     plt.tight_layout()
     plt.savefig(ARTIFACTS_DIR / "post_polish_comparison.png", dpi=140)

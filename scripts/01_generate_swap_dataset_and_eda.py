@@ -125,9 +125,9 @@ def main() -> None:
     x = np.arange(len(stage_stats))
     axes[0].bar(x, [s["improving_rate_pct"] for s in stage_stats], color=["#2a9d8f", "#2b5c8f", "#f4a261", "#e76f51"], edgecolor="black")
     axes[0].set_xticks(x)
-    axes[0].set_xticklabels([f"Stage {s['stage']}\n(NL≈{s['mean_nl']:.0f})" for s in stage_stats])
-    axes[0].set_ylabel("% Kandidat Swap yang Memperbaiki (dc < 0)")
-    axes[0].set_title("Mengapa Random Swap Boros: Peluang Sukses Anjlok di Tahap Lanjut", fontweight="bold")
+    axes[0].set_xticklabels([f"Tahap {s['stage']}\n(NL≈{s['mean_nl']:.0f})" for s in stage_stats])
+    axes[0].set_ylabel("Swap acak yang menurunkan cost (%)")
+    axes[0].set_title("Peluang keberhasilan swap acak per tahap optimasi", fontweight="bold")
     for i, s in enumerate(stage_stats):
         axes[0].text(i, s["improving_rate_pct"] + 1.2, f"{s['improving_rate_pct']:.1f}%", ha="center", fontweight="bold")
 
