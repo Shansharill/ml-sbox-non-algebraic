@@ -1,0 +1,187 @@
+{
+  "dataset": {
+    "n_samples": 36000,
+    "n_trajectories": 50,
+    "snapshots_per_traj": 4,
+    "swaps_per_snapshot": 180,
+    "n_features_total": 22,
+    "missing_values": 0,
+    "elapsed_sec": 14.55,
+    "overall_improving_rate_pct": 14.27
+  },
+  "splits": {
+    "train": {
+      "n_samples": 25200,
+      "n_trajectories": 35,
+      "improving_rate_pct": 14.52
+    },
+    "val": {
+      "n_samples": 5040,
+      "n_trajectories": 7,
+      "improving_rate_pct": 12.88
+    },
+    "test": {
+      "n_samples": 5760,
+      "n_trajectories": 8,
+      "improving_rate_pct": 14.41
+    }
+  },
+  "stage_stats": [
+    {
+      "stage": 0,
+      "label": "Stage 0 (Init Random, 0 steps)",
+      "n_samples": 9000,
+      "mean_nl": 92.68,
+      "max_nl": 96,
+      "mean_du": 10.88,
+      "min_du": 10,
+      "improving_rate_pct": 49.73,
+      "mean_dc_total": 4382235.92
+    },
+    {
+      "stage": 1,
+      "label": "Stage 1 (Early, 250 steps)",
+      "n_samples": 9000,
+      "mean_nl": 99.84,
+      "max_nl": 100,
+      "mean_du": 10.84,
+      "min_du": 10,
+      "improving_rate_pct": 6.22,
+      "mean_dc_total": 331108.25
+    },
+    {
+      "stage": 2,
+      "label": "Stage 2 (Mid, 1.5k steps)",
+      "n_samples": 9000,
+      "mean_nl": 101.44,
+      "max_nl": 102,
+      "mean_du": 10.08,
+      "min_du": 8,
+      "improving_rate_pct": 0.91,
+      "mean_dc_total": 204030.66
+    },
+    {
+      "stage": 3,
+      "label": "Stage 3 (Late/Hard, 8k steps)",
+      "n_samples": 9000,
+      "mean_nl": 102.0,
+      "max_nl": 102,
+      "mean_du": 9.8,
+      "min_du": 8,
+      "improving_rate_pct": 0.22,
+      "mean_dc_total": 156330.57
+    }
+  ],
+  "top_feature_correlations": [
+    {
+      "feature": "hot_dc_w",
+      "spearman_with_rel_dc": 0.8832,
+      "abs_spearman": 0.8832
+    },
+    {
+      "feature": "hot_dc_w_per_cell",
+      "spearman_with_rel_dc": 0.8644,
+      "abs_spearman": 0.8644
+    },
+    {
+      "feature": "n_peak_up",
+      "spearman_with_rel_dc": 0.6144,
+      "abs_spearman": 0.6144
+    },
+    {
+      "feature": "n_max_up",
+      "spearman_with_rel_dc": 0.6,
+      "abs_spearman": 0.6
+    },
+    {
+      "feature": "n_sec_promoted",
+      "spearman_with_rel_dc": 0.5003,
+      "abs_spearman": 0.5003
+    },
+    {
+      "feature": "state_maxW",
+      "spearman_with_rel_dc": -0.3748,
+      "abs_spearman": 0.3748
+    },
+    {
+      "feature": "net_max_relief",
+      "spearman_with_rel_dc": -0.3258,
+      "abs_spearman": 0.3258
+    },
+    {
+      "feature": "log_cntW",
+      "spearman_with_rel_dc": 0.2726,
+      "abs_spearman": 0.2726
+    },
+    {
+      "feature": "n_peak_down",
+      "spearman_with_rel_dc": 0.1967,
+      "abs_spearman": 0.1967
+    },
+    {
+      "feature": "frac_hot_changed",
+      "spearman_with_rel_dc": 0.1329,
+      "abs_spearman": 0.1329
+    },
+    {
+      "feature": "state_maxD",
+      "spearman_with_rel_dc": -0.1156,
+      "abs_spearman": 0.1156
+    },
+    {
+      "feature": "log_cntD",
+      "spearman_with_rel_dc": -0.0982,
+      "abs_spearman": 0.0982
+    },
+    {
+      "feature": "ddt_hit_sum",
+      "spearman_with_rel_dc": -0.0868,
+      "abs_spearman": 0.0868
+    },
+    {
+      "feature": "ddt_hit_max",
+      "spearman_with_rel_dc": -0.0863,
+      "abs_spearman": 0.0863
+    },
+    {
+      "feature": "net_peak_relief",
+      "spearman_with_rel_dc": -0.0833,
+      "abs_spearman": 0.0833
+    },
+    {
+      "feature": "n_max_down",
+      "spearman_with_rel_dc": 0.0565,
+      "abs_spearman": 0.0565
+    },
+    {
+      "feature": "ddt_pair_val",
+      "spearman_with_rel_dc": 0.0269,
+      "abs_spearman": 0.0269
+    },
+    {
+      "feature": "hw_x_sum",
+      "spearman_with_rel_dc": -0.0153,
+      "abs_spearman": 0.0153
+    },
+    {
+      "feature": "fp_involved",
+      "spearman_with_rel_dc": 0.0112,
+      "abs_spearman": 0.0112
+    },
+    {
+      "feature": "hw_dy",
+      "spearman_with_rel_dc": 0.0062,
+      "abs_spearman": 0.0062
+    },
+    {
+      "feature": "hw_y_sum",
+      "spearman_with_rel_dc": -0.0055,
+      "abs_spearman": 0.0055
+    },
+    {
+      "feature": "hw_dx",
+      "spearman_with_rel_dc": -0.0035,
+      "abs_spearman": 0.0035
+    }
+  ]
+}

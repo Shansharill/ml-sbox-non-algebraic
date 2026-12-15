@@ -1,0 +1,11 @@
+{
+  "n_samples": 1200,
+  "elapsed_sec": 6.81,
+  "nl_min": 66,
+  "nl_max": 96,
+  "du_min": 10,
+  "du_max": 26,
+  "lgbm_test_r2": -0.1503,
+  "lgbm_test_spearman_rho": -0.0112,
+  "decision": "PIVOT #1: Macro-level SPN-3 surrogate yields near-zero predictive signal (R^2 <= 0, Spearman ~ 0) and random SPN-3 caps at NL <= 98, DU >= 10. Pivot ML to micro-level Bijective Swap Move-Selection in S_256."
+}
