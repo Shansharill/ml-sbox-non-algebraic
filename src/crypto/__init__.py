@@ -1,4 +1,4 @@
-"""Crypto modules for Percobaan 2 (Non-Algebraic S-box + ML)."""
+"""Crypto modules for Non-Algebraic 8-bit Bijective S-box Optimization."""
 
 from .aes_cbc import (
     AES128CustomSBox,

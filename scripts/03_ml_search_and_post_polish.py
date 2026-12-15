@@ -60,7 +60,6 @@ from src.ml.post_polish import polish_sbox_affine_and_c
 from src.ml.swap_features import FEATURE_NAMES_ALL
 
 ARTIFACTS_DIR = ROOT / "artifacts"
-PERCOBAAN1_FINAL = ROOT.parent / "sbox-ml-aes" / "artifacts" / "final_sboxes.json"
 
 
 def _serialize_metrics(m: dict[str, Any]) -> dict[str, Any]:
@@ -260,7 +259,7 @@ def main() -> None:
     best_cand, best_pol = polish_results[0]
 
     # =========================================================================
-    # Assemble Official 6-S-box Cross-Experiment Audit JSON
+    # Assemble Official 5-S-box Standalone Audit JSON
     # =========================================================================
     aes_sb = get_aes_sbox()
     s44_sb = get_sbox44()
@@ -281,7 +280,7 @@ def main() -> None:
         },
         "sbox44": {
             "key": "sbox44",
-            "name": "S-box44 (Paper 1)",
+            "name": "S-box44 (Alamsyah dkk., 2025)",
             "category": "Aljabar GF(2^8) — Sirkulan",
             "uses_deg8_poly": True,
             "notes": "Alamsyah dkk. (2025) (0x11B, K_44, C=0x63) — memiliki FP=1, OFP=2.",
@@ -290,22 +289,6 @@ def main() -> None:
             "metrics": _serialize_metrics(evaluate_sbox_full(s44_sb)),
         },
     }
-
-    if PERCOBAAN1_FINAL.exists():
-        with open(PERCOBAAN1_FINAL, "r", encoding="utf-8") as f:
-            p1_data = json.load(f)
-        p1_ml = p1_data["proposed_ml"]
-        p1_sb = np.array(p1_ml["sbox"], dtype=np.uint8)
-        final_sboxes["percobaan1_ml_algebraic"] = {
-            "key": "percobaan1_ml_algebraic",
-            "name": "Percobaan 1 — ML Aljabar (GF(2^8) + GL(8,2))",
-            "category": "Aljabar GF(2^8) — Non-Sirkulan + ML",
-            "uses_deg8_poly": True,
-            "notes": f"Hasil terbaik Percobaan 1 (P={p1_ml['poly_hex']}, Non-Sirkulan GL(8,2), C={p1_ml['c_hex']}).",
-            "sbox": [int(x) for x in p1_sb],
-            "inv_sbox": [int(x) for x in build_inv_sbox(p1_sb)],
-            "metrics": _serialize_metrics(evaluate_sbox_full(p1_sb)),
-        }
 
     final_sboxes["baseline_chaos"] = {
         "key": "baseline_chaos",
@@ -321,7 +304,7 @@ def main() -> None:
     pure_sb = best_pol["pure_c_opt"]["sbox"]
     final_sboxes["proposed_non_alg_pure"] = {
         "key": "proposed_non_alg_pure",
-        "name": "Percobaan 2A — Non-Aljabar ML Murni (f*(x) ⊕ C)",
+        "name": "Proposed ML Murni (f*(x) ⊕ C)",
         "category": "Non-Aljabar (0% Polinomial, Tanpa Matriks K)",
         "uses_deg8_poly": False,
         "core_seed": int(best_cand["seed"]),
@@ -336,7 +319,7 @@ def main() -> None:
     pol_sb = best_pol["polished"]["sbox"]
     final_sboxes["proposed_non_alg_polished"] = {
         "key": "proposed_non_alg_polished",
-        "name": "Percobaan 2B — Non-Aljabar ML + Post-Affine Polish",
+        "name": "Proposed ML + Post-Affine Polish",
         "category": "Non-Aljabar (0% Polinomial) + GL(8,2) Polish",
         "uses_deg8_poly": False,
         "core_seed": int(best_cand["seed"]),
@@ -345,7 +328,7 @@ def main() -> None:
         "c_hex": best_pol["polished"]["c_hex"],
         "num_valid_c": int(best_pol["polished"]["num_valid_c"]),
         "notes": (
-            "Usulan Final Percobaan 2: 0% polinomial GF(2^8), 100% Bijective & Balanced; "
+            "Usulan Final: 0% polinomial GF(2^8), 100% Bijective & Balanced; "
             "ML-Guided Swap Search (NL & DU) + Post-Affine GL(8,2) Polish (SAC, BIC-SAC, BIC-NL) + Exact C (FP=0, OFP=0)."
         ),
         "sbox": [int(x) for x in pol_sb],
@@ -468,8 +451,8 @@ def main() -> None:
     v_aes = [abs(am["sac_mean"] - 0.5), am["sac_std"], am["sac_max_dev"], abs(am["bic_sac_mean"] - 0.5), am["loss_score"]]
     x = np.arange(len(cats))
     w = 0.26
-    ax.bar(x - w, v_pure, width=w, label="2A: Non-Aljabar ML Murni (Tanpa K)", color="#e76f51")
-    ax.bar(x, v_pol, width=w, label="2B: Non-Aljabar ML + Post-Affine Polish", color="#2a9d8f")
+    ax.bar(x - w, v_pure, width=w, label="Proposed ML Murni (Tanpa K)", color="#e76f51")
+    ax.bar(x, v_pol, width=w, label="Proposed ML + Post-Affine Polish", color="#2a9d8f")
     ax.bar(x + w, v_aes, width=w, label="AES Standar (FIPS-197)", color="#2b5c8f")
     ax.set_xticks(x)
     ax.set_xticklabels(cats)

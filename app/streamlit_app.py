@@ -1,4 +1,4 @@
-"""Interactive 5-Tab Streamlit Dashboard for Percobaan 2: Non-Algebraic S-box + ML."""
+"""Interactive 5-Tab Streamlit Dashboard: Non-Algebraic 8-bit S-box Optimization via ML."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ from src.ml.deep_ml_search import extract_mlp_weights, run_ml_mlp_guided_search_
 ARTIFACTS_DIR = ROOT / "artifacts"
 
 st.set_page_config(
-    page_title="Percobaan 2: S-box Non-Aljabar Berbasis ML",
+    page_title="S-box Non-Aljabar Berbasis ML",
     page_icon="🧬",
     layout="wide",
 )
@@ -81,7 +81,7 @@ def main() -> None:
 
     # Sidebar summary
     with st.sidebar:
-        st.title("🧬 Percobaan 2: Non-Aljabar + ML")
+        st.title("🧬 S-box Non-Aljabar + ML")
         st.caption("0% Polinomial GF(2^8) • 100% Bijective & Balanced • ML-Guided Swap Search + Post-Affine Polish")
         st.divider()
         st.metric("Proposed NL / BIC-NL", f"{prop['metrics']['nl']} / {prop['metrics']['bic_nl_min']}", delta=f"+{prop['metrics']['nl'] - 96} vs Best Chaos (96)")
@@ -92,26 +92,26 @@ def main() -> None:
         st.divider()
         st.markdown(
             f"""
-            **Ringkasan Usulan Final (2B):**
+            **Ringkasan Usulan Final:**
             - **Polinomial $GF(2^8)$:** Tidak dipakai (`0%`)
-            - **Wajib:** `Bijective=True`, `Balanced=True`
+            - **Syarat Wajib:** `Bijective=True`, `Balanced=True`
             - **ML Selector:** `{ml_comp['final_test_evaluation']['winner_model']}` (Test $R^2={ml_comp['final_test_evaluation']['test_r2']:.4f}$, Hard-Lift=`{ml_comp['final_test_evaluation']['hard_lift_at_100']:.1f}×`)
             - **FP / OFP:** `{prop['metrics']['fixed_points']} / {prop['metrics']['opposite_fixed_points']}`
             - **Cycle Structure:** `{prop['metrics']['cycles']}`
             """
         )
 
-    st.title("Percobaan 2 — Konstruksi S-box 8-bit Non-Aljabar Berbasis Machine Learning")
+    st.title("Konstruksi S-box 8-bit Non-Aljabar Berbasis Machine Learning")
     st.caption(
         "Bebas polinomial irreducible derajat 8 & tabel invers GF(2^8): Audit 256 Polinomial → "
-        "Pivot Adaptif ke ML-Guided Bijective Swap Search → Post-Affine Polish → Demo AES-128 CBC"
+        "ML-Guided Bijective Swap Search → Post-Affine Polish → Demo AES-128 CBC"
     )
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "1️⃣ Audit 256 Polinomial & Survei",
-            "2️⃣ Pipeline ML & Pivot Adaptif",
-            "3️⃣ Audit & Komparasi Lintas Percobaan",
+            "2️⃣ Pipeline ML & Optimasi Adaptif",
+            "3️⃣ Evaluasi & Inspeksi S-box",
             "4️⃣ Demo Enkripsi Teks (AES-128 CBC)",
             "5️⃣ Demo Enkripsi Gambar (AES-128 CBC)",
         ]
@@ -325,15 +325,14 @@ def main() -> None:
                 st.plotly_chart(fig_live, width="stretch")
 
     # ==========================================================================
-    # TAB 3 — AUDIT & KOMPARASI LINTAS PERCOBAAN (6 S-BOX)
+    # TAB 3 — EVALUASI & INSPEKSI S-BOX (5 PEMBANDING)
     # ==========================================================================
     with tab3:
-        st.subheader("1. Tabel Audit Kriptografi Lengkap — Komparasi Lintas Percobaan (Aljabar vs Non-Aljabar)")
+        st.subheader("1. Tabel Audit Kriptografi Lengkap (5 Pembanding)")
         order_keys = [
             k for k in [
                 "aes_standard",
                 "sbox44",
-                "percobaan1_ml_algebraic",
                 "baseline_chaos",
                 "proposed_non_alg_pure",
                 "proposed_non_alg_polished",
@@ -366,11 +365,11 @@ def main() -> None:
         st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
 
         st.info(
-            "**Analisis Trade-off Ilmiah (Percobaan 1 vs Percobaan 2):**\n"
-            "- **Percobaan 1 (Aljabar $GF(2^8)$ + ML)** tetap unggul pada batas teoretis `NL = 112` & `DU = 4` karena sifat invers aljabar $GF(2^8)$.\n"
-            "- **Percobaan 2B (Non-Aljabar ML + Post-Affine Polish)** **100% bebas dari polinomial $GF(2^8)$ dan memutus kelas *affine-equivalent* AES**, "
-            "melonjak jauh melampaui baseline Chaos (`NL 96 -> 104`, `DU 16 -> 8`, `BIC-NL 96 -> 104`, `Deg 6 -> 7`), mencapai **`FP/OFP = 0/0`**, **siklus tunggal `[256]`**, "
-            "dan bahkan **mengalahkan AES Standar & `S-box44` pada seluruh metrik difusi SAC/BIC-SAC** (`SAC = 0,50098`, `BIC-SAC = 0,50021`, `SAC_max_dev = 0,04688`, `loss_score = 0,01860`)!"
+            "**Ringkasan Hasil Audit Kriptografi:**\n"
+            "- **Proposed ML + Post-Affine Polish** dibangun **100% bebas polinomial $GF(2^8)$ dan tabel invers**, memutus kelas *affine-equivalent* AES.\n"
+            "- Melonjak jauh melampaui baseline non-aljabar Chaos (`NL 96 → 104`, `DU 16 → 8`, `BIC-NL 96 → 104`, `Deg 6 → 7`), mencapai **`FP/OFP = 0/0`** dan **siklus tunggal `[256]`**.\n"
+            "- Pada seluruh metrik difusi bit **SAC & BIC-SAC**, S-box usulan bahkan **mengungguli AES Standar & `S-box44`** (`SAC = 0,50098`, `BIC-SAC = 0,50021`, `SAC_max_dev = 0,04688`, `SAC loss_score = 0,01860` vs AES `0,02584`), "
+            "dengan *trade-off* wajar pendekatan non-aljabar pada batas `NL = 104` & `DU = 8` dibanding invers aljabar AES (`NL = 112`, `DU = 4`)."
         )
 
         st.divider()
@@ -447,7 +446,7 @@ def main() -> None:
     # ==========================================================================
     with tab4:
         st.subheader("Demo Enkripsi & Dekripsi Teks — AES-128 CBC (PKCS#7 Padding)")
-        st.caption("Membandingkan langsung AES S-box Standar (FIPS-197) vs S-box Non-Aljabar ML (Percobaan 2B) pada Kunci & IV identik.")
+        st.caption("Membandingkan langsung AES S-box Standar (FIPS-197) vs Proposed ML S-box (Non-Aljabar) pada Kunci & IV identik.")
 
         c_in1, c_in2 = st.columns([2, 1])
         with c_in1:
@@ -486,10 +485,10 @@ def main() -> None:
                 a2.metric("Key Avalanche (1 bit)", f"{res_aes['key_avalanche']['avalanche_pct']:.2f}%", "Ideal ≈ 50%")
 
             with col_t2:
-                st.markdown("#### 🧬 Percobaan 2B — Non-Aljabar ML (0% Polinomial)")
+                st.markdown("#### 🧬 Proposed ML S-box (Non-Aljabar, 0% Polinomial)")
                 st.code(res_p2["ciphertext_hex"], language="text")
                 st.success(f"Dekripsi (InvSubBytes) cocok 100%: `{res_p2['roundtrip_ok']}` ({res_p2['enc_ms']:.2f} ms / {res_p2['dec_ms']:.2f} ms)")
-                st.text_area("Hasil Dekripsi Non-Aljabar ML:", value=res_p2["decrypted_text"], height=70, disabled=True, key="p2_dec_ml")
+                st.text_area("Hasil Dekripsi Proposed ML:", value=res_p2["decrypted_text"], height=70, disabled=True, key="p2_dec_ml")
                 b1, b2 = st.columns(2)
                 b1.metric("Plaintext Avalanche (1 bit)", f"{res_p2['plaintext_avalanche']['avalanche_pct']:.2f}%", "Ideal ≈ 50%")
                 b2.metric("Key Avalanche (1 bit)", f"{res_p2['key_avalanche']['avalanche_pct']:.2f}%", "Ideal ≈ 50%")
@@ -497,9 +496,9 @@ def main() -> None:
             av_df = pd.DataFrame(
                 [
                     {"S-box": "AES Standar", "Skenario": "Plaintext (+1 bit)", "Avalanche (%)": res_aes["plaintext_avalanche"]["avalanche_pct"]},
-                    {"S-box": "Percobaan 2B (Non-Aljabar ML)", "Skenario": "Plaintext (+1 bit)", "Avalanche (%)": res_p2["plaintext_avalanche"]["avalanche_pct"]},
+                    {"S-box": "Proposed ML (Non-Aljabar)", "Skenario": "Plaintext (+1 bit)", "Avalanche (%)": res_p2["plaintext_avalanche"]["avalanche_pct"]},
                     {"S-box": "AES Standar", "Skenario": "Key (+1 bit)", "Avalanche (%)": res_aes["key_avalanche"]["avalanche_pct"]},
-                    {"S-box": "Percobaan 2B (Non-Aljabar ML)", "Skenario": "Key (+1 bit)", "Avalanche (%)": res_p2["key_avalanche"]["avalanche_pct"]},
+                    {"S-box": "Proposed ML (Non-Aljabar)", "Skenario": "Key (+1 bit)", "Avalanche (%)": res_p2["key_avalanche"]["avalanche_pct"]},
                 ]
             )
             fig_av = px.bar(av_df, x="Skenario", y="Avalanche (%)", color="S-box", barmode="group", title="Perbandingan Avalanche Effect (Target Ideal = 50%)")
@@ -515,7 +514,7 @@ def main() -> None:
     with tab5:
         st.subheader("Demo Enkripsi & Dekripsi Gambar — AES-128 CBC")
         st.caption(
-            "Baseline AES Standar vs Percobaan 2B (Non-Aljabar ML) pada Kunci & IV identik, mode CBC, "
+            "Baseline AES Standar vs Proposed ML S-box (Non-Aljabar) pada Kunci & IV identik, mode CBC, "
             "uji Chi-Square histogram, Entropy, Korelasi Piksel H/V/D, NPCR & UACI (Wu dkk., 2011), serta dekripsi lossless (MSE = 0)."
         )
 
@@ -558,8 +557,8 @@ def main() -> None:
             v1, v2, v3, v4 = st.columns(4)
             v1.image(img_arr, caption=f"Plainimage ({img_arr.shape})", width="stretch")
             v2.image(ev_aes["cipher_image"], caption="Cipherimage — AES Standar", width="stretch")
-            v3.image(ev_p2["cipher_image"], caption="Cipherimage — Non-Aljabar ML (2B)", width="stretch")
-            v4.image(ev_p2["decrypted_image"], caption=f"Dekripsi 2B (MSE={ev_p2['mse']:.1f})", width="stretch")
+            v3.image(ev_p2["cipher_image"], caption="Cipherimage — Proposed ML (Non-Aljabar)", width="stretch")
+            v4.image(ev_p2["decrypted_image"], caption=f"Dekripsi Proposed ML (MSE={ev_p2['mse']:.1f})", width="stretch")
 
             def _avg_abs_corr(cd: dict) -> float:
                 return float(np.mean([abs(cd["horizontal"]), abs(cd["vertical"]), abs(cd["diagonal"])]))
@@ -570,55 +569,55 @@ def main() -> None:
                         "Metrik": "Information Entropy (Ideal = 8.0)",
                         "Plainimage": f"{ev_aes['plain_entropy']:.5f}",
                         "AES Standar (CBC)": f"{ev_aes['cipher_entropy']:.5f}",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['cipher_entropy']:.5f}",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['cipher_entropy']:.5f}",
                     },
                     {
                         "Metrik": "Histogram Chi-Square (Pass < 293.25)",
                         "Plainimage": f"{ev_aes['plain_chi2']['chi2']:.1f}",
                         "AES Standar (CBC)": f"{ev_aes['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_aes['cipher_chi2']['passed'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_p2['cipher_chi2']['passed'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['cipher_chi2']['chi2']:.1f} ({'PASS' if ev_p2['cipher_chi2']['passed'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Korelasi Piksel Rata-rata |r| (Ideal ≈ 0)",
                         "Plainimage": f"{_avg_abs_corr(ev_aes['plain_correlation']):.5f}",
                         "AES Standar (CBC)": f"{_avg_abs_corr(ev_aes['cipher_correlation']):.5f}",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{_avg_abs_corr(ev_p2['cipher_correlation']):.5f}",
+                        "Proposed ML Non-Aljabar (CBC)": f"{_avg_abs_corr(ev_p2['cipher_correlation']):.5f}",
                     },
                     {
                         "Metrik": "Plaintext Sens. NPCR (Ideal ≈ 99.61%)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"{ev_aes['plaintext_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_aes['plaintext_sensitivity']['npcr_pass'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['plaintext_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_p2['plaintext_sensitivity']['npcr_pass'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['plaintext_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_p2['plaintext_sensitivity']['npcr_pass'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Plaintext Sens. UACI (Ideal ≈ 33.46%)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"{ev_aes['plaintext_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_aes['plaintext_sensitivity']['uaci_pass'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['plaintext_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_p2['plaintext_sensitivity']['uaci_pass'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['plaintext_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_p2['plaintext_sensitivity']['uaci_pass'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Key Sens. NPCR (Ideal ≈ 99.61%)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"{ev_aes['key_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_aes['key_sensitivity']['npcr_pass'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['key_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_p2['key_sensitivity']['npcr_pass'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['key_sensitivity']['npcr_pct']:.4f}% ({'PASS' if ev_p2['key_sensitivity']['npcr_pass'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Key Sens. UACI (Ideal ≈ 33.46%)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"{ev_aes['key_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_aes['key_sensitivity']['uaci_pass'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['key_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_p2['key_sensitivity']['uaci_pass'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['key_sensitivity']['uaci_pct']:.4f}% ({'PASS' if ev_p2['key_sensitivity']['uaci_pass'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Dekripsi InvSubBytes (MSE / Lossless)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"MSE = {ev_aes['mse']:.1f} ({'PASS' if ev_aes['lossless_ok'] else 'FAIL'})",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"MSE = {ev_p2['mse']:.1f} ({'PASS' if ev_p2['lossless_ok'] else 'FAIL'})",
+                        "Proposed ML Non-Aljabar (CBC)": f"MSE = {ev_p2['mse']:.1f} ({'PASS' if ev_p2['lossless_ok'] else 'FAIL'})",
                     },
                     {
                         "Metrik": "Waktu Enkripsi / Dekripsi (ms)",
                         "Plainimage": "-",
                         "AES Standar (CBC)": f"{ev_aes['enc_ms']:.1f} / {ev_aes['dec_ms']:.1f} ms",
-                        "Percobaan 2B Non-Aljabar (CBC)": f"{ev_p2['enc_ms']:.1f} / {ev_p2['dec_ms']:.1f} ms",
+                        "Proposed ML Non-Aljabar (CBC)": f"{ev_p2['enc_ms']:.1f} / {ev_p2['dec_ms']:.1f} ms",
                     },
                 ]
             )
@@ -637,7 +636,7 @@ def main() -> None:
             with ch2:
                 fig_hc = go.Figure()
                 fig_hc.add_trace(go.Scatter(x=bins, y=h_aes, name="Cipher AES Standar", line=dict(color="#2b5c8f", width=1.6)))
-                fig_hc.add_trace(go.Scatter(x=bins, y=h_p2, name="Cipher Non-Aljabar ML (2B)", line=dict(color="#2a9d8f", width=1.6)))
+                fig_hc.add_trace(go.Scatter(x=bins, y=h_p2, name="Cipher Proposed ML (Non-Aljabar)", line=dict(color="#2a9d8f", width=1.6)))
                 fig_hc.update_layout(title="Histogram Cipherimage (Seragam / Datar)", xaxis_title="Intensitas (0..255)", yaxis_title="Frekuensi")
                 st.plotly_chart(fig_hc, width="stretch")
         except Exception as exc:

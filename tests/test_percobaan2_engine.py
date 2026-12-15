@@ -1,4 +1,4 @@
-"""Comprehensive unit tests for Percobaan 2 (Non-Algebraic Bijective S-box + ML)."""
+"""Comprehensive unit tests for Non-Algebraic Bijective S-box + ML engine."""
 
 from __future__ import annotations
 
